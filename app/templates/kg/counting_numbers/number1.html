@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Number 1{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/counting_theory.css') }}">
+
+<div class="lesson-container">
+
+    <!-- Buddy Panel -->
+
+    <div class="buddy-panel">
+
+        <img id="buddyImage"
+             src="{{ url_for('static', filename='images/buddies/female_teacher.png') }}"
+             alt="Buddy">
+
+        <div>
+
+            <h2 id="buddyTitle">
+                Hello Little Superstar!
+            </h2>
+
+            <p id="buddySpeech">
+                Welcome to Number One.
+            </p>
+
+            <button class="voice-btn"
+                    onclick="playBuddyVoice()">
+
+                🔊 Listen
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Lesson -->
+
+    <div class="number-card">
+
+        <h1 class="big-number">
+            1
+        </h1>
+
+        <img src="{{ url_for('static',
+        filename='images/numbers/sun.png') }}"
+        class="lesson-image">
+
+        <h2>One Sun</h2>
+
+        <p>
+
+            There is only ONE sun in the sky.
+
+        </p>
+
+    </div>
+
+
+    <div class="activity-box">
+
+        <h2>
+
+            🎯 Activity
+
+        </h2>
+
+        <p>
+
+            Can you point to ONE Sun?
+
+        </p>
+
+        <button class="start-btn">
+
+            ⭐ I Found It!
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='js/number1.js') }}"></script>
+
+<script src="{{ url_for('static',
+filename='js/audio.js') }}"></script>
+
+    <div class="activity-box">
+
+        <h2>🎯 Activity</h2>
+
+        <p>
+            Point to the Sun and say:
+        </p>
+
+        <h1 style="color:#1565C0;">
+            ONE
+        </h1>
+
+    </div>
+
+    <div class="fun-fact">
+
+        ⭐ Fun Fact
+
+        <br><br>
+
+        We have
+
+        <b>1 Nose</b>
+
+        on our face!
+
+    </div>
+
+    <br><br>
+
+    <a href="#">
+        <button class="start-btn">
+            Next ➜
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container" style="max-width:1100px;margin:40px auto;">
+
+    <h1 style="text-align:center;">
+        👋 Welcome, {{ current_user.fullname }}
+    </h1>
+
+    <p style="text-align:center;color:gray;">
+        Welcome to your Maths + AI Tutor Dashboard
+    </p>
+
+    <br>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;">
+
+        <!-- Profile -->
+        <div style="padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);">
+
+            <h2>👤 My Profile</h2>
+            <hr>
+
+            <p><strong>Name:</strong> {{ current_user.fullname }}</p>
+            <p><strong>Email:</strong> {{ current_user.email }}</p>
+            <p><strong>College:</strong> {{ current_user.college }}</p>
+            <p><strong>Course:</strong> {{ current_user.course }}</p>
+            <p><strong>Year:</strong> {{ current_user.year }}</p>
+
+            <br>
+
+            <a href="{{ url_for('main.profile') }}">
+                <button>View Profile</button>
+            </a>
+
+            <a href="{{ url_for('main.edit_profile') }}">
+                <button>Edit Profile</button>
+            </a>
+
+        </div>
+
+        <!-- Learning Progress -->
+        <div style="padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);">
+
+            <h2>📊 Learning Progress</h2>
+            <hr>
+
+            <p><strong>Topics Completed:</strong> 0 / 120</p>
+
+            <p><strong>Practice Questions:</strong> 0</p>
+
+            <p><strong>Quiz Score:</strong> 0%</p>
+
+            <p><strong>Current Level:</strong> Beginner</p>
+
+            <p><strong>Learning Streak:</strong> 0 Days 🔥</p>
+
+        </div>
+
+        <!-- Learn Maths -->
+        <div style="padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);">
+
+            <h2>📚 Learn Maths</h2>
+            <hr>
+
+            <p>
+                Learn Mathematics from Kindergarten to College.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('main.learn_maths') }}">
+                <button>🚀 Start Learning</button>
+            </a>
+
+        </div>
+
+        <!-- AI Tutor -->
+        <div style="padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);">
+
+            <h2>🤖 AI Tutor</h2>
+            <hr>
+
+            <p>
+                Ask questions and get step-by-step explanations.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('main.ai_tutor') }}">
+                <button>Open AI Tutor</button>
+            </a>
+
+        </div>
+
+        <!-- Practice -->
+        <div style="padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);">
+
+            <h2>✍ Practice</h2>
+            <hr>
+
+            <p>
+                Solve practice questions and improve your skills.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('main.practice') }}">
+                <button>Start Practice</button>
+            </a>
+
+        </div>
+
+        <!-- Security -->
+        <div style="padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);">
+
+            <h2>🔐 Security</h2>
+            <hr>
+
+            <a href="{{ url_for('main.change_password') }}">
+                <button>Change Password</button>
+            </a>
+
+        </div>
+
+        <!-- Account -->
+        <div style="padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);">
+
+            <h2>🚪 Account</h2>
+            <hr>
+
+            <a href="{{ url_for('main.logout') }}">
+                <button>Logout</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

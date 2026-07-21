@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Maths World{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-square-root-variable"></i>
+        <span>Maths World</span>
+    </div>
+
+    <nav>
+        <ul>
+
+            <li>
+                <a href="{{ url_for('main.home') }}">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+            </li>
+
+            {% if current_user.is_authenticated %}
+
+            <li>
+                <a href="{{ url_for('main.dashboard') }}">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('main.topics') }}">
+                    <i class="fa-solid fa-book"></i>
+                    Topics
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('main.ai_tutor') }}">
+                    <i class="fa-solid fa-robot"></i>
+                    AI Tutor
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('main.logout') }}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+            {% else %}
+
+            <li>
+                <a href="{{ url_for('main.login') }}">
+                    Login
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('main.register') }}">
+                    Register
+                </a>
+            </li>
+
+            {% endif %}
+
+        </ul>
+    </nav>
+
+</header>
+
+<div class="flash-container">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+</div>
+
+<main>
+
+{% block content %}
+{% endblock %}
+
+</main>
+
+<footer>
+
+    <h3>Maths World</h3>
+
+    <p>Learn Mathematics with AI</p>
+
+    <p>© 2026 Maths World</p>
+
+</footer>
+
+{% block scripts %}
+{% endblock %}
+
+</body>
+
+</html>

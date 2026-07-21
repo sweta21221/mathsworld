@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}AI Tutor{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai.css') }}">
+
+<div class="ai-container">
+
+    <div class="hero">
+
+        <h1>🤖 Maths AI Tutor</h1>
+
+        <p>
+            Ask me anything about Mathematics from Kindergarten to College.
+        </p>
+
+    </div>
+
+    <div class="chat-box">
+
+        <div class="welcome-message">
+
+            <div class="robot-icon">
+                🤖
+            </div>
+
+            <div class="message">
+
+                <h3>Hello 👋</h3>
+
+                <p>
+                    I am your AI Maths Tutor.
+                    Ask me any maths question and I will explain it
+                    step by step.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div id="chatArea" class="chat-area">
+
+        </div>
+
+    </div>
+
+    <div class="search-area">
+
+        <input
+            type="text"
+            id="questionInput"
+            placeholder="Ask anything about Mathematics..."
+        >
+
+        <button id="askBtn">
+            🔍 Ask AI
+        </button>
+
+    </div>
+
+    <div class="quick-questions">
+
+        <h3>✨ Try asking:</h3>
+
+        <div class="question-grid">
+
+            <button class="quick-btn">
+                What is 5 + 7?
+            </button>
+
+            <button class="quick-btn">
+                Explain Fractions
+            </button>
+
+            <button class="quick-btn">
+                Solve x² + 5x + 6 = 0
+            </button>
+
+            <button class="quick-btn">
+                Draw a Triangle
+            </button>
+
+            <button class="quick-btn">
+                Explain Tables of 7
+            </button>
+
+            <button class="quick-btn">
+                What is Area of Rectangle?
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+
+{% endblock %}

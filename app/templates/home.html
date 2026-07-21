@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Maths World{% endblock %}
+
+{% block content %}
+
+<section class="landing-page">
+
+    <div class="welcome-card">
+
+        <h1 class="main-title">
+            WELCOME TO
+        </h1>
+
+        <h1 class="logo-title">
+            MATHS WORLD
+        </h1>
+
+        <p class="subtitle">
+            Learn Mathematics with Artificial Intelligence
+        </p>
+
+        <p class="description">
+            Practice • Learn • Solve • Improve • Track Your Progress
+        </p>
+
+        <div class="home-buttons">
+
+            <a href="{{ url_for('routes.login') }}" class="home-btn login-btn">
+                Login
+            </a>
+
+            <a href="{{ url_for('routes.register') }}" class="home-btn signup-btn">
+                Sign Up
+            </a>
+
+            <a href="{{ url_for('routes.dashboard') }}" class="home-btn guest-btn">
+                Continue as Guest
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

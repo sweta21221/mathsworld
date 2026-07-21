@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Counting Numbers{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>🔢 Counting Numbers</h1>
+
+    <p class="subtitle">
+        Welcome to the Counting Numbers lesson.
+        Choose any section below to start learning.
+    </p>
+
+    <div class="grid">
+
+        <a href="{{ url_for('main.counting_theory') }}" class="card">
+            📖
+            <h2>Theory</h2>
+            <p>Learn the complete concept of counting numbers.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_practice') }}" class="card">
+            ✍
+            <h2>Practice</h2>
+            <p>Solve practice questions.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_quiz') }}" class="card">
+            ❓
+            <h2>Quiz</h2>
+            <p>Test your knowledge.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_games') }}" class="card">
+            🎮
+            <h2>Games</h2>
+            <p>Play fun counting games.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_test') }}" class="card">
+            📝
+            <h2>Test</h2>
+            <p>Take the final lesson test.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_worksheet') }}" class="card">
+            📄
+            <h2>Worksheet</h2>
+            <p>Download and solve worksheets.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_ai_tutor') }}" class="card">
+            🤖
+            <h2>AI Tutor</h2>
+            <p>Ask your doubts anytime.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_progress') }}" class="card">
+            📊
+            <h2>Progress</h2>
+            <p>Track your learning progress.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_3d') }}" class="card">
+            🎥
+            <h2>3D Explanation</h2>
+            <p>Learn with animations.</p>
+        </a>
+
+        <a href="{{ url_for('main.counting_upload') }}" class="card">
+            📤
+            <h2>Upload Work</h2>
+            <p>Submit your homework.</p>
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#0f4c81,#4facfe);
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+    text-align:center;
+}
+
+.container h1{
+    color:white;
+    font-size:45px;
+}
+
+.subtitle{
+    color:white;
+    margin-bottom:40px;
+    font-size:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    text-decoration:none;
+    color:#0f4c81;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    margin-top:15px;
+}
+
+.card p{
+    color:#555;
+}
+
+</style>
+
+{% endblock %}

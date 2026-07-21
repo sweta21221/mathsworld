@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+</head>
+
+<body>
+
+<h1>Register</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<p style="color:green;">
+{{ message }}
+</p>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+{{ form.hidden_tag() }}
+
+<p>
+
+{{ form.fullname.label }}<br>
+
+{{ form.fullname() }}
+
+</p>
+
+<p>
+
+{{ form.email.label }}<br>
+
+{{ form.email() }}
+
+</p>
+
+<p>
+
+{{ form.password.label }}<br>
+
+{{ form.password() }}
+
+</p>
+
+<p>
+
+{{ form.confirm_password.label }}<br>
+
+{{ form.confirm_password() }}
+
+</p>
+
+<p>
+
+{{ form.college.label }}<br>
+
+{{ form.college() }}
+
+</p>
+
+<p>
+
+{{ form.course.label }}<br>
+
+{{ form.course() }}
+
+</p>
+
+<p>
+
+{{ form.year.label }}<br>
+
+{{ form.year() }}
+
+</p>
+
+<p>
+
+{{ form.submit() }}
+
+</p>
+
+</form>
+
+{% if form.errors %}
+
+<h3 style="color:red;">Errors</h3>
+
+<ul>
+
+{% for field, errors in form.errors.items() %}
+{% for error in errors %}
+<li>{{ field }} : {{ error }}</li>
+{% endfor %}
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+</body>
+
+</html>

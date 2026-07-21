@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Kindergarten Topics{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>🧸 Kindergarten Mathematics</h1>
+
+    <p class="subtitle">
+        Build a strong foundation in mathematics through fun and interactive lessons.
+    </p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search Kindergarten Topics..."
+            onkeyup="searchTopics()">
+    </div>
+
+    <div class="topics-grid">
+
+        <div class="topic-card">
+            <h2>🔢 Counting Numbers</h2>
+            <p>Learn counting from 1 onwards using fun examples.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='counting_numbers') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>🔠 Number Recognition</h2>
+            <p>Identify and recognize numbers correctly.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='number_recognition') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>↔ Before, After & Between</h2>
+            <p>Understand number order and sequencing.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='before_after_between') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>📝 Number Names</h2>
+            <p>Learn to write numbers in words.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='number_names') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>🟦 Shapes</h2>
+            <p>Identify circles, squares, triangles and more.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='shapes') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>🎨 Colors & Patterns</h2>
+            <p>Recognize colors and repeating patterns.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='colors_patterns') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>📏 Bigger & Smaller</h2>
+            <p>Compare the size of different objects.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='bigger_smaller') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>📐 Long & Short</h2>
+            <p>Compare lengths of objects.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='long_short') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>⚖ Heavy & Light</h2>
+            <p>Learn the difference between heavy and light.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='heavy_light') }}">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+            <h2>➕ More & Less</h2>
+            <p>Compare quantities using more and less.</p>
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='more_less') }}">Start Learning</a>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b)!important;
+}
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+    text-align:center;
+}
+
+h1{
+    color:white;
+    font-size:42px;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+.search-box{
+    max-width:550px;
+    margin:0 auto 40px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 20px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    outline:none;
+}
+
+.topics-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.topic-card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:25px;
+    color:white;
+    transition:.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.topic-card:hover{
+    transform:translateY(-8px);
+}
+
+.topic-card h2{
+    margin-bottom:15px;
+}
+
+.topic-card p{
+    color:#e2e8f0;
+    min-height:70px;
+}
+
+.topic-card a{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(45deg,#2563eb,#9333ea);
+}
+
+</style>
+
+<script>
+
+function searchTopics(){
+
+    let input=document.getElementById("searchInput").value.toLowerCase();
+
+    let cards=document.getElementsByClassName("topic-card");
+
+    for(let i=0;i<cards.length;i++){
+
+        let title=cards[i].getElementsByTagName("h2")[0].innerText.toLowerCase();
+
+        if(title.includes(input)){
+            cards[i].style.display="block";
+        }else{
+            cards[i].style.display="none";
+        }
+    }
+}
+
+</script>
+
+{% endblock %}

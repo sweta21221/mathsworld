@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>{{ page_title }}</h1>
+
+    <p class="subtitle">
+        Select a topic to start learning.
+    </p>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search Topics..."
+            onkeyup="searchTopics()">
+    </div>
+
+    <!-- Topics Grid -->
+    <div class="topics-grid">
+
+        {% for topic in topics %}
+
+        <div class="topic-card">
+
+            <h2>{{ topic }}</h2>
+
+            <p>
+                Learn {{ topic }} with theory, examples,
+                practice questions, quizzes and AI Tutor.
+            </p>
+
+           {% if topic == "Counting Numbers" %}
+
+<a href="{{ url_for('main.counting_numbers') }}" class="btn">
+    🚀 Start Learning
+</a>
+
+{% else %}
+
+<button class="topic-btn" disabled>
+    🚧 Coming Soon
+</button>
+
+{% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b)!important;
+    min-height:100vh;
+}
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+    text-align:center;
+}
+
+.container h1{
+    color:white;
+    font-size:42px;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+.search-box{
+    max-width:550px;
+    margin:0 auto 40px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 20px;
+    border:none;
+    border-radius:50px;
+    outline:none;
+    font-size:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+.topics-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.topic-card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:25px;
+    color:white;
+    transition:.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.topic-card:hover{
+    transform:translateY(-8px);
+}
+
+.topic-card h2{
+    font-size:26px;
+    margin-bottom:15px;
+}
+
+.topic-card p{
+    color:#e2e8f0;
+    line-height:1.6;
+    min-height:70px;
+}
+
+.topic-card a{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(45deg,#2563eb,#9333ea);
+    transition:.3s;
+}
+
+.topic-card a:hover{
+    transform:scale(1.05);
+}
+
+</style>
+
+<script>
+
+function searchTopics(){
+
+    let input=document.getElementById("searchInput").value.toLowerCase();
+
+    let cards=document.getElementsByClassName("topic-card");
+
+    for(let i=0;i<cards.length;i++){
+
+        let title=cards[i].getElementsByTagName("h2")[0].innerText.toLowerCase();
+
+        if(title.includes(input)){
+
+            cards[i].style.display="block";
+
+        }else{
+
+            cards[i].style.display="none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

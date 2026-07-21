@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Counting Numbers - Introduction{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/counting_theory.css') }}">
+
+<div class="welcome-container">
+
+    <div id="buddyArea">
+
+        <h1 id="buddyEmoji">🤖</h1>
+
+        <h2 id="buddyName">
+            Hello!
+        </h2>
+
+    </div>
+
+    <h1>🌈 Hello, Little Superstar! 🌈</h1>
+
+    <h2>Welcome to our Happy Counting Class!</h2>
+
+    <p>
+        Today we are going on a wonderful Number Adventure.
+    </p>
+
+    <p>
+        We will meet Numbers 1 to 10,
+        count fun objects,
+        play games,
+        and become Number Superstars!
+    </p>
+
+    <a href="{{ url_for('main.number1') }}">
+        <button class="start-btn">
+            🚀 Let's Go!
+        </button>
+    </a>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/intro.js') }}"></script>
+
+    <a href="{{ url_for('main.number1') }}">
+    <button class="start-btn">
+        🚀 Let's Go!
+    </button>
+</a>
+<div style="margin-top:30px;">
+
+    <button class="start-btn" onclick="playBuddyVoice()">
+        🔊 Listen
+    </button>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/audio.js') }}"></script>
+<script src="{{ url_for('static', filename='js/intro.js') }}"></script>
+
+</div>
+
+{% endblock %}

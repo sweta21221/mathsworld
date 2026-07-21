@@ -1,0 +1,478 @@
+/* ===========================
+   Background
+=========================== */
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#1e90ff,#87cefa,#ffffff);
+    min-height:100vh;
+}
+
+/* ===========================
+   Main Container
+=========================== */
+
+.welcome-container{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:40px auto;
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:50px;
+
+    text-align:center;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+
+    animation:fadeIn 1s;
+
+}
+
+/* ===========================
+   Headings
+=========================== */
+
+.welcome-container h1{
+
+    font-size:48px;
+
+    color:#1565c0;
+
+}
+
+.welcome-container h2{
+
+    color:#0d47a1;
+
+}
+
+.welcome-container p{
+
+    font-size:22px;
+
+    color:#444;
+
+}
+
+/* ===========================
+   Buddy Cards
+=========================== */
+
+.buddy-grid{
+
+    margin-top:40px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+
+    gap:25px;
+
+}
+
+.buddy-card{
+
+    background:#f4faff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:70px;
+
+    border:3px solid transparent;
+
+}
+
+.buddy-card p{
+
+    font-size:18px;
+
+    margin-top:15px;
+
+    font-weight:bold;
+
+}
+
+.buddy-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#1e88e5;
+
+    background:#d6ecff;
+
+}
+
+/* ===========================
+   Button
+=========================== */
+
+.start-btn{
+
+    margin-top:45px;
+
+    padding:18px 45px;
+
+    font-size:22px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#1565c0;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:bold;
+
+}
+
+.start-btn:hover{
+
+    background:#0d47a1;
+
+    transform:scale(1.05);
+
+}
+
+/* ===========================
+   Animation
+=========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media(max-width:768px){
+
+    .welcome-container{
+
+        padding:25px;
+
+    }
+
+    .welcome-container h1{
+
+        font-size:34px;
+
+    }
+
+    .buddy-card{
+
+        font-size:55px;
+
+    }
+
+}
+.selected{
+
+    border:4px solid #1565c0 !important;
+
+    background:#d9edff !important;
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 25px rgba(30,144,255,.5);
+
+}
+
+.lesson-container{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    padding:40px;
+
+}
+
+.lesson-title{
+
+    text-align:center;
+
+    font-size:55px;
+
+    color:#1565C0;
+
+}
+
+.buddy-message{
+
+    background:#E3F2FD;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    font-size:24px;
+
+    text-align:center;
+
+    margin:30px 0;
+
+}
+
+.number-card{
+
+    background:white;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    padding:40px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.big-number{
+
+    font-size:140px;
+
+    color:#1565C0;
+
+}
+
+.object-image{
+
+    font-size:120px;
+
+    animation:bounce 2s infinite;
+
+}
+
+.activity-box{
+
+    margin-top:40px;
+
+    background:#FFF8E1;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+.fun-fact{
+
+    margin-top:30px;
+
+    background:#E8F5E9;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    font-size:24px;
+
+    text-align:center;
+
+}
+
+@keyframes bounce{
+
+    0%{transform:translateY(0);}
+
+    50%{transform:translateY(-15px);}
+
+    100%{transform:translateY(0);}
+
+}
+
+#buddyArea{
+
+    margin-bottom:40px;
+
+}
+
+#buddyEmoji{
+
+    font-size:120px;
+
+    animation:bounce 2s infinite;
+
+}
+
+#buddyName{
+
+    color:#1565C0;
+
+    font-size:30px;
+
+}
+
+/* Buddy Panel */
+
+.buddy-panel{
+
+display:flex;
+
+align-items:center;
+
+gap:30px;
+
+background:white;
+
+padding:25px;
+
+border-radius:25px;
+
+box-shadow:0 15px 30px rgba(0,0,0,.15);
+
+margin-bottom:40px;
+
+}
+
+.buddy-panel img{
+
+width:180px;
+
+height:180px;
+
+object-fit:contain;
+
+animation:bounce 2s infinite;
+
+}
+
+.voice-btn{
+
+margin-top:20px;
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:50px;
+
+background:#1565C0;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+.lesson-image{
+
+width:250px;
+
+animation:bounce 2s infinite;
+
+}
+
+.buddy-welcome{
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:40px;
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+margin-bottom:40px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+
+}
+
+.welcome-buddy-img{
+
+width:180px;
+
+height:180px;
+
+object-fit:contain;
+
+}
+
+.welcome-text{
+
+text-align:left;
+
+max-width:500px;
+
+}
+
+.welcome-text h2{
+
+font-size:38px;
+
+color:#1565c0;
+
+margin-bottom:20px;
+
+}
+
+.welcome-text p{
+
+font-size:24px;
+
+line-height:1.7;
+
+}
+
+.listen-btn{
+
+margin-top:20px;
+
+background:#1976d2;
+
+color:white;
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:40px;
+
+font-size:22px;
+
+cursor:pointer;
+
+}

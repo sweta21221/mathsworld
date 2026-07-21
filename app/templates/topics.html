@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Maths Topics{% endblock %}
+
+{% block content %}
+
+<div class="topic-container">
+
+    <h1>📚 Maths Learning Topics</h1>
+
+    <p class="subtitle">
+        Select any topic and start your learning journey step-by-step 🚀
+    </p>
+
+    <!-- Search Bar -->
+    <div class="search-box">
+        <input
+            type="text"
+            id="topicSearch"
+            placeholder="🔍 Search Maths Topics..."
+            onkeyup="searchTopics()"
+        >
+    </div>
+
+    <div class="topic-grid">
+
+        <!-- Numbers -->
+        <div class="topic-card">
+            <h2>🔢 Numbers</h2>
+            <p>
+                Learn number systems, integers,
+                fractions, decimals and calculations.
+            </p>
+
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='numbers') }}">
+                Explore
+            </a>
+        </div>
+
+        <!-- Algebra -->
+        <div class="topic-card">
+            <h2>📐 Algebra</h2>
+            <p>
+                Learn variables, expressions,
+                equations and formulas.
+            </p>
+
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='algebra') }}">
+                Explore
+            </a>
+        </div>
+
+        <!-- Geometry -->
+        <div class="topic-card">
+            <h2>📏 Geometry</h2>
+            <p>
+                Learn shapes, angles,
+                area, perimeter and volume.
+            </p>
+
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='geometry') }}">
+                Explore
+            </a>
+        </div>
+
+        <!-- Trigonometry -->
+        <div class="topic-card">
+            <h2>📊 Trigonometry</h2>
+            <p>
+                Learn trigonometric ratios,
+                identities and angles.
+            </p>
+
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='trigonometry') }}">
+                Explore
+            </a>
+        </div>
+
+        <!-- Statistics -->
+        <div class="topic-card">
+            <h2>📈 Statistics</h2>
+            <p>
+                Learn mean, median, mode,
+                graphs and data analysis.
+            </p>
+
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='statistics') }}">
+                Explore
+            </a>
+        </div>
+
+        <!-- Calculus -->
+        <div class="topic-card">
+            <h2>∫ Calculus</h2>
+            <p>
+                Learn limits,
+                differentiation and integration.
+            </p>
+
+            <a href="{{ url_for('main.maths_topic_detail', topic_name='calculus') }}">
+                Explore
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b)!important;
+    min-height:100vh;
+}
+
+.topic-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+    text-align:center;
+}
+
+.topic-container h1{
+    color:white;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+/* Search Box */
+
+.search-box{
+    width:100%;
+    max-width:550px;
+    margin:0 auto 40px;
+}
+
+.search-box input{
+
+    width:100%;
+    padding:16px 22px;
+
+    border:none;
+    border-radius:50px;
+
+    outline:none;
+
+    font-size:18px;
+
+    background:rgba(255,255,255,0.95);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+    transition:.3s;
+}
+
+.search-box input:focus{
+
+    transform:scale(1.02);
+
+    box-shadow:0 0 20px #3b82f6;
+}
+
+/* Cards */
+
+.topic-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+.topic-card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    color:white;
+
+    transition:.4s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.topic-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.topic-card h2{
+
+    font-size:28px;
+
+    margin-bottom:15px;
+
+}
+
+.topic-card p{
+
+    color:#e2e8f0;
+
+    line-height:1.7;
+
+    min-height:80px;
+
+}
+
+.topic-card a{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:12px 28px;
+
+    border-radius:30px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:linear-gradient(45deg,#2563eb,#9333ea);
+
+    transition:.3s;
+
+}
+
+.topic-card a:hover{
+
+    transform:scale(1.08);
+
+}
+
+</style>
+
+<script>
+
+function searchTopics(){
+
+    let input=document.getElementById("topicSearch").value.toLowerCase();
+
+    let cards=document.getElementsByClassName("topic-card");
+
+    for(let i=0;i<cards.length;i++){
+
+        let title=cards[i].getElementsByTagName("h2")[0].innerText.toLowerCase();
+
+        if(title.includes(input)){
+
+            cards[i].style.display="block";
+
+        }else{
+
+            cards[i].style.display="none";
+
+        }
+    }
+}
+
+</script>
+
+{% endblock %}

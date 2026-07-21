@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+
+{% block title %}Learn Maths{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <h1>📚 Learn Mathematics</h1>
+
+    <p class="subtitle">
+        Learn Mathematics from Kindergarten to College 🚀
+    </p>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search Learning Categories..."
+            onkeyup="searchCategories()"
+        >
+    </div>
+
+    <!-- Categories -->
+    <div class="category-grid">
+
+        <!-- KG -->
+        <div class="category-card">
+
+            <div class="icon">🧸</div>
+
+            <h2>Kindergarten</h2>
+
+            <p>10 Topics</p>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:0%"></div>
+            </div>
+
+            <a href="{{ url_for('main.kg_topics') }}">
+                Start Learning →
+            </a>
+
+        </div>
+
+        <!-- Primary -->
+
+        <div class="category-card">
+
+            <div class="icon">🎈</div>
+
+            <h2>Primary School</h2>
+
+            <p>30 Topics</p>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:0%"></div>
+            </div>
+
+            <a href="{{ url_for('main.primary_topics') }}">
+                Start Learning →
+            </a>
+
+        </div>
+
+        <!-- Middle -->
+
+        <div class="category-card">
+
+            <div class="icon">📘</div>
+
+            <h2>Middle School</h2>
+
+            <p>26 Topics</p>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:0%"></div>
+            </div>
+
+            <a href="{{ url_for('main.middle_topics') }}">
+                Start Learning →
+            </a>
+
+        </div>
+
+        <!-- High -->
+
+        <div class="category-card">
+
+            <div class="icon">🎓</div>
+
+            <h2>High School</h2>
+
+            <p>29 Topics</p>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:0%"></div>
+            </div>
+
+            <a href="{{ url_for('main.high_school_topics') }}">
+                Start Learning →
+            </a>
+
+        </div>
+
+        <!-- College -->
+
+        <div class="category-card">
+
+            <div class="icon">🏛️</div>
+
+            <h2>College Level</h2>
+
+            <p>25 Topics</p>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:0%"></div>
+            </div>
+
+            <a href="{{ url_for('main.college_topics') }}">
+                Start Learning →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+body{
+
+    background:linear-gradient(135deg,#0f172a,#1e293b)!important;
+
+    min-height:100vh;
+
+    font-family:Arial,sans-serif;
+
+}
+
+.page-container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+}
+
+.page-container h1{
+
+    color:white;
+
+    font-size:45px;
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    color:#cbd5e1;
+
+    font-size:18px;
+
+    margin-bottom:35px;
+
+}
+
+.search-box{
+
+    max-width:600px;
+
+    margin:auto;
+
+    margin-bottom:40px;
+
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:16px 20px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    outline:none;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+
+}
+
+.category-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+
+}
+
+.category-card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    color:white;
+
+    transition:.4s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+
+.category-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.5);
+
+}
+
+.icon{
+
+    font-size:60px;
+
+}
+
+.category-card h2{
+
+    margin-top:15px;
+
+    font-size:30px;
+
+}
+
+.category-card p{
+
+    color:#d1d5db;
+
+    font-size:18px;
+
+}
+
+.progress-bar{
+
+    background:#334155;
+
+    height:10px;
+
+    border-radius:20px;
+
+    margin:20px 0;
+
+    overflow:hidden;
+
+}
+
+.progress{
+
+    background:linear-gradient(to right,#3b82f6,#9333ea);
+
+    height:100%;
+
+    width:0%;
+
+}
+
+.category-card a{
+
+    display:inline-block;
+
+    margin-top:10px;
+
+    padding:12px 28px;
+
+    border-radius:30px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:linear-gradient(45deg,#2563eb,#9333ea);
+
+    transition:.3s;
+
+}
+
+.category-card a:hover{
+
+    transform:scale(1.08);
+
+}
+
+@media(max-width:768px){
+
+    .page-container h1{
+
+        font-size:35px;
+
+    }
+
+}
+
+</style>
+
+<script>
+
+function searchCategories(){
+
+    let input=document.getElementById("searchInput").value.toLowerCase();
+
+    let cards=document.getElementsByClassName("category-card");
+
+    for(let i=0;i<cards.length;i++){
+
+        let title=cards[i].getElementsByTagName("h2")[0].innerText.toLowerCase();
+
+        if(title.includes(input)){
+
+            cards[i].style.display="block";
+
+        }
+
+        else{
+
+            cards[i].style.display="none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

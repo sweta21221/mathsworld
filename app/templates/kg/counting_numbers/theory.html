@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Counting Numbers{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/counting_theory.css') }}">
+
+<div class="welcome-container">
+
+    <h1>🌈 Welcome to Maths World 🌈</h1>
+
+    <h2>Hello, Little Superstar! 👋</h2>
+
+    <p>
+        Today we are going to learn Counting Numbers in a fun way.
+    </p>
+<div class="buddy-welcome">
+
+    <img id="welcomeBuddyImage"
+         src="{{ url_for('static', filename='images/buddies/female_teacher.png') }}"
+         class="welcome-buddy-img">
+
+    <div class="welcome-text">
+
+        <h2 id="welcomeBuddyName">
+            👩 Miss Lily
+        </h2>
+
+        <p id="welcomeBuddyMessage">
+            Hello little superstar! 👋 <br>
+            Today we are going to learn Counting Numbers together.
+        </p>
+
+        <button id="listenWelcome" class="listen-btn">
+            🔊 Listen
+        </button>
+
+    </div>
+
+</div>
+    <h3>Choose Your Learning Buddy</h3>
+
+   <div class="buddy-grid">
+
+    <div class="buddy-card" data-buddy="Female Teacher">
+        👩
+        <p>Female Teacher</p>
+    </div>
+
+    <div class="buddy-card" data-buddy="Male Teacher">
+        👨
+        <p>Male Teacher</p>
+    </div>
+
+    <div class="buddy-card" data-buddy="Robot">
+        🤖
+        <p>Robot</p>
+    </div>
+
+    <div class="buddy-card" data-buddy="Panda">
+        🐼
+        <p>Panda</p>
+    </div>
+
+    <div class="buddy-card" data-buddy="Owl">
+        🦉
+        <p>Owl</p>
+    </div>
+
+    <div class="buddy-card" data-buddy="Teddy">
+        🧸
+        <p>Teddy</p>
+    </div>
+
+</div>
+
+<button id="startBtn" class="start-btn">
+    🚀 Start Adventure
+</button>
+
+<script src="{{ url_for('static', filename='js/counting_theory.js') }}"></script>
+
+{% endblock %}
