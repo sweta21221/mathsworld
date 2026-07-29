@@ -4,30 +4,36 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 jobs:
   build-and-deploy:
+
     runs-on: ubuntu-latest
 
     steps:
+
+      # 1. Checkout source code
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      # 2. Login to Docker Hub
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
 
+      # 3. Build Docker image
       - name: Build Docker image
         run: |
           docker build -t enjamurisweta/mathsworld:latest .
 
+      # 4. Push Docker image to Docker Hub
       - name: Push Docker image
         run: |
           docker push enjamurisweta/mathsworld:latest
 
+      # 5. Configure AWS credentials
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -35,10 +41,10 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: eu-north-1
 
+      # 6. Deploy latest image to Amazon ECS
       - name: Deploy to Amazon ECS
         run: |
           aws ecs update-service \
             --cluster mathsworld-cluster \
-            --electric-service-c8qfnfmathsworld-task-service-wgul1ti0 \
-            --force-new-deployment \
-            --region eu-north-1
+            --service electric-service-c8qfnfmathsworld-task-service-wgu1tI0 \
+            --force-new-deployment
