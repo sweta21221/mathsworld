@@ -39,6 +39,6 @@ jobs:
         run: |
           aws ecs update-service \
             --cluster mathsworld-cluster \
-            --service YOUR_SERVICE_NAME \
+            --electric-service-c8qfnfmathsworld-task-service-wgul1ti0 \
             --force-new-deployment \
             --region eu-north-1
