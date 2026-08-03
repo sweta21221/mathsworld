@@ -46,5 +46,5 @@ jobs:
         run: |
           aws ecs update-service \
             --cluster mathsworld-cluster \
-            --service electric-service-c8qfnfmathsworld-task-service-wgu1tI0 \
+            --service electric-service-c8qfnfmathsworld-task-service-wgul1ti0 \
             --force-new-deployment
